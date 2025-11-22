@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te quiero mi mija Leydi✨</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        .fadeOut {
+    animation: fadeOutZoom 1s forwards;
+}
+
+@keyframes fadeOutZoom {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.1); }
+}
+
+.fadeIn {
+    animation: fadeInSmooth 1s forwards;
+}
+
+@keyframes fadeInSmooth {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(to bottom, #FFB6C1, #FFF0F5);
+        font-family: 'Pacifico', cursive;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        color: #FF69B4;
+        font-size: 3.5em;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #080004;
+        font-size: 1.5em;
+        margin-bottom: 40px;
+        animation: fadeIn 3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    .bear-img {
+        width: 380px;
+        animation: floatBear 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBear {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    .floating-heart {
+        position: absolute;
+        color: red;
+        font-size: 2em;
+        animation: floatHeart 6s linear infinite;
+        opacity: 0;
+    }
+
+    @keyframes floatHeart {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { opacity: 0.7; transform: translateY(-150px) scale(1.2); }
+        100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+    }
+
+    .btn {
+        margin-top: 30px;
+        background: #ff7bbf;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 1.2em;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(255, 0, 100, 0.3);
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        background: #000000;
+    }
+
+    .mensaje-box {
+        margin-top: 20px;
+        font-size: 1.3em;
+        color: #070707;
+        width: 80%;
+        opacity: 0;
+        animation: fadeInMsg 2s forwards;
+        animation-delay: 1s;
+    }
+
+    @keyframes fadeInMsg {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* 📱 Ajustes móviles */
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.1em;
+        }
+
+        .bear-img {
+            width: 250px;
+        }
+
+        .mensaje-box {
+            font-size: 1em;
+            width: 90%;
+        }
+
+        .btn {
+            font-size: 1em;
+            padding: 10px 20px;
+        }
+    }
+    @keyframes flotar {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-150px); opacity: 0; }
+}
+@keyframes nombreFlotar {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-120px) scale(1.2); opacity: 0.7; }
+    100% { transform: translateY(-220px) scale(1.4); opacity: 0; }
+}
+.nutria {
+    width: 180px;
+    animation: nutriaFloat 3s ease-in-out infinite;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+@keyframes nutriaFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- PÁGINA DE PREGUNTA -->
+    <div id="acceso">
+        <img src="img/nutria.gif" class="nutria">
+        <h1 style="color:#bd176f; font-size:2.5em;">Pregunta para entrar 💗✨</h1>
+        <p style="font-size:1.3em; color:#070707;">¿Who is your future husband, then? 🦦</p>
+
+        <input id="respuesta" type="text" placeholder="Escribe aquí" 
+        style="padding:10px; border-radius:10px; border:none; font-size:1em;">
+        <button class="btn" onclick="document.getElementById('music-acceso').play()">Musiquita
+</button>
+        <br><br>
+<audio id="music-acceso" loop>
+    <source src="musica/entrada.mp3.mp3" type="audio/mp3">
+</audio>
+
+<button class="btn" onclick="document.getElementById('music-acceso').play(); verificar();">Entrar
+</button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="contenido" style="display:none;">
+        <h1>Te quiero mi mija Leydi✨ <span class="heart">❤</span></h1>
+        <h2>Eres lo más bonito que me pasó en todo estos 3 años</h2>
+
+        <img src="img/nutrias-Photoroom.png" class="bear-img">
+
+        <div class="mensaje-box">Gracias por existir, mi persona favorita 💗</div>
+
+        <button class="btn" onclick="lanzarCorazones(); lanzarPalabras(); lanzarNombre();">Tócame</button>
+
+        <!-- BOTÓN PARA LA MÚSICA -->
+        <audio id="music" loop>
+            <source src="musica/Muyxd.mp3.mp3" type="audio/mp3">
+        </audio>
+
+        <button class="btn" onclick="document.getElementById('music').play()">Reproducir música</button>
+    </div>
+
+    <script>
+        function lanzarNombre() {
+    const nombre = document.createElement('div');
+    nombre.textContent = "Leydi ✨";
+    nombre.style.position = "absolute";
+    nombre.style.left = Math.random() * 100 + "%";
+    nombre.style.top = "80%";
+    nombre.style.fontSize = "1.8em";
+    nombre.style.color = "#080305";
+    nombre.style.fontFamily = "'Pacifico', cursive";
+    nombre.style.animation = "nombreFlotar 3.5s ease-out forwards";
+    nombre.style.pointerEvents = "none";
+
+    document.body.appendChild(nombre);
+
+    setTimeout(() => nombre.remove(), 3500);
+}
+        const palabras = [
+    "Te quiero 💗",
+    "La niña mas linda ✨",
+    "Mi persona favorita 💕",
+    "Bonita 🦦",
+    "Hermosa 💓",
+    "Eres especial ✨",
+    "Mi Mija 💖",
+    "La más bella 🌸",
+    "Mi luz 💫",
+    "Mi felicidad 💗"
+];
+function lanzarPalabras() {
+    const palabra = palabras[Math.floor(Math.random() * palabras.length)];
+
+    const div = document.createElement('div');
+    div.textContent = palabra;
+    div.style.position = "absolute";
+    div.style.left = Math.random() * 100 + "%";
+    div.style.top = "80%";
+    div.style.fontSize = "1.6em";
+    div.style.color = "#5c0d2c";
+    div.style.fontFamily = "'Pacifico', cursive";
+    div.style.animation = "flotar 4s linear forwards";
+
+    document.body.appendChild(div);
+
+    setTimeout(() => div.remove(), 4000);
+}
+
+
+       function verificar() {
+    let r = document.getElementById('respuesta').value.toLowerCase().trim();
+
+    if (r === 'gabriel') {
+
+        // Música del acceso se detiene
+        document.getElementById('music-acceso').pause();
+
+        // Animación de salir
+        const accesoDiv = document.getElementById('acceso');
+        accesoDiv.classList.add('fadeOut');
+
+        setTimeout(() => {
+            accesoDiv.style.display = 'none';
+
+            const contenidoDiv = document.getElementById('contenido');
+            contenidoDiv.style.display = 'block';
+            contenidoDiv.classList.add('fadeIn');
+        }, 900);
+
+    } else {
+        alert('Respuesta incorrecta, mija :3 💗');
+    }
+}
+
+        function lanzarCorazones() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '80%';
+                heart.style.animationDelay = (Math.random() * 1) + 's';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }
+        }
+
+        // Corazones flotando iniciales
+        for (let i = 0; i < 12; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = '❤';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = (60 + Math.random() * 20) + '%';
+            heart.style.animationDelay = (Math.random() * 4) + 's';
+
+            document.body.appendChild(heart);
+        }
+    </script>
+
+</body>
+</html>
